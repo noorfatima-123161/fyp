@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom theme variables */
+:root {
+  --primary: #3b82f6;   /* blue */
+  --primary-dark: #2563eb;
+  --gray-900: #111827;
+  --gray-800: #1f2937;
+  --glass-bg: rgba(31,41,55,0.6);
+  --border: rgba(255,255,255,0.1);
+}
+
+/* Glass panel styling */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+/* Override neon glow utilities to use primary palette */
+.neon-glow-indigo {
+  background-color: var(--primary)/10;
+  color: var(--primary);
+  border-color: var(--primary)/20;
+}
+.neon-glow-cyan {
+  background-color: var(--primary)/10;
+  color: var(--primary);
+  border-color: var(--primary)/20;
+}
+.neon-glow-rose {
+  background-color: var(--primary)/10;
+  color: var(--primary);
+  border-color: var(--primary)/20;
+}
+.neon-glow-amber {
+  background-color: var(--primary)/10;
+  color: var(--primary);
+  border-color: var(--primary)/20;
+}
+
+/* Replace specific border colors with primary */
+.border-cyan-400 { border-color: var(--primary) !important; }
+.border-indigo-500 { border-color: var(--primary) !important; }
+.border-rose-500 { border-color: var(--primary) !important; }
+.border-amber-500 { border-color: var(--primary) !important; }
+.border-cyan-500 { border-color: var(--primary) !important; }
+.border-indigo-400 { border-color: var(--primary) !important; }
+
+/* Replace background utilities */
+.bg-cyan-500\/10, .bg-indigo-500\/10, .bg-rose-500\/10, .bg-amber-500\/10 {
+  background-color: var(--primary)/10 !important;
+}
+.bg-cyan-500, .bg-indigo-500, .bg-rose-500, .bg-amber-500 {
+  background-color: var(--primary) !important;
+}
+.text-cyan-400, .text-indigo-400, .text-rose-400, .text-amber-400 {
+  color: var(--primary) !important;
+}
+
+/* Hover effects */
+.hover\:scale-105:hover { transform: scale(1.05); }
+.transition-all { transition: all 0.3s ease; }
