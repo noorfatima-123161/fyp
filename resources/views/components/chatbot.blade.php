@@ -104,6 +104,14 @@ document.addEventListener('DOMContentLoaded', function () {
             response: "Hello! I am your local Hospital Management System chatbot. How can I help you today?"
         },
         {
+            keywords: ["disease", "diseases", "treatment", "treatments", "illness", "illnesses", "care", "specialties", "departments", "department"],
+            response: "We treat a wide range of diseases and provide treatments in major departments: General Medicine, Pediatrics (child care), Orthopedics (bone & joint pain), Cardiology (heart care), Gynecology (women's health), and Emergency Triage."
+        },
+        {
+            keywords: ["doctor time", "doctor availability", "doctor schedule", "doctor hours", "available doctors", "dr. smith", "timings", "timing", "schedule", "dr smith"],
+            response: "Our hospital doctors are generally available from Monday to Saturday, 9:00 AM to 5:00 PM. Specifically: Dr. Smith (General Physician) is available from 9:00 AM - 1:00 PM. Specialised consultants (Cardiology, Orthopedics) can be booked via appointment slots from the dashboard."
+        },
+        {
             keywords: ["dashboard", "home", "main page"],
             response: userRole === 'Doctor' 
                 ? "Your Doctor Dashboard lists today's schedule, total appointments, pending lab reports, and recent prescriptions. You can click 'Doctor Dashboard' in the sidebar to return here."

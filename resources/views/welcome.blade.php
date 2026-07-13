@@ -363,5 +363,7 @@
 
 @include('components.footer')
 
+<x-chatbot />
+
 </body>
 </html>
