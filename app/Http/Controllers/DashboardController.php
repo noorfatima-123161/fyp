@@ -12,6 +12,7 @@ use App\Models\Invoice;
 use App\Models\LabReport;
 use App\Models\EmergencyCase;
 use App\Models\Prescription;
+use App\Models\SupportTicket;
 use Carbon\Carbon;
 
 class DashboardController extends Controller
@@ -71,10 +72,15 @@ class DashboardController extends Controller
             'Cardiology' => 90,
         ];
 
+        // Support Tickets
+        $openTicketsCount = SupportTicket::where('status', 'open')->count();
+        $recentTickets = SupportTicket::orderBy('created_at', 'desc')->take(5)->get();
+
         return view('dashboard.admin', compact(
             'patientCount', 'appointmentCount', 'ipdCount', 'todayRevenue', 'labTestsCount',
             'labels', 'appointmentsData', 'newPatientsData', 'distribution',
-            'todayAppointments', 'recentTransactions', 'departments'
+            'todayAppointments', 'recentTransactions', 'departments',
+            'openTicketsCount', 'recentTickets'
         ));
     }
 

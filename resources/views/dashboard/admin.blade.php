@@ -246,6 +246,61 @@
     </div>
 </div>
 
+<!-- ===== SUPPORT TICKETS SECTION ===== -->
+<div class="grid grid-cols-1 gap-4 mt-5">
+    <div class="section-card">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <h3 class="text-sm font-bold text-slate-800">Recent Support Tickets</h3>
+                @if($openTicketsCount > 0)
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700">{{ $openTicketsCount }} Open</span>
+                @endif
+            </div>
+            <a href="{{ route('admin.support-tickets.index') }}" class="text-blue-600 text-xs font-semibold hover:underline">View all tickets →</a>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+                <thead>
+                    <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider">
+                        <th class="px-4 py-3 text-left font-semibold">#</th>
+                        <th class="px-4 py-3 text-left font-semibold">Name</th>
+                        <th class="px-4 py-3 text-left font-semibold">Email</th>
+                        <th class="px-4 py-3 text-left font-semibold">Reason</th>
+                        <th class="px-4 py-3 text-left font-semibold">Status</th>
+                        <th class="px-4 py-3 text-left font-semibold">Submitted</th>
+                        <th class="px-4 py-3 text-left font-semibold"></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50">
+                    @forelse($recentTickets as $ticket)
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="px-4 py-3 text-slate-500">{{ $ticket->id }}</td>
+                        <td class="px-4 py-3 font-semibold text-slate-800">{{ $ticket->name }}</td>
+                        <td class="px-4 py-3 text-slate-600">{{ $ticket->email }}</td>
+                        <td class="px-4 py-3 text-slate-600">{{ Str::limit($ticket->reason, 30) }}</td>
+                        <td class="px-4 py-3">
+                            @if($ticket->status == 'responded')
+                                <span class="status-badge badge-confirmed">Responded</span>
+                            @elseif($ticket->status == 'closed')
+                                <span class="status-badge badge-cancelled">Closed</span>
+                            @else
+                                <span class="status-badge badge-pending">Open</span>
+                            @endif
+                        </td>
+                        <td class="px-4 py-3 text-slate-500">{{ $ticket->created_at->diffForHumans() }}</td>
+                        <td class="px-4 py-3 text-right">
+                            <a href="{{ route('admin.support-tickets.show', $ticket->id) }}" class="text-blue-600 text-xs font-semibold hover:underline">View →</a>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr><td colspan="7" class="px-4 py-8 text-center text-slate-400 font-medium">No support tickets</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
 <!-- Footer -->
 <p class="text-center text-xs text-slate-400 mt-6">© {{ date('Y') }} Hospital Management System. All rights reserved.</p>
 
